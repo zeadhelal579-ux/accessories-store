@@ -20,7 +20,7 @@ A bilingual e-commerce platform for Egyptian accessories and gift retailers, wit
 | Database | PostgreSQL, SQLite (local demo) |
 | Jobs | Celery, Redis / Valkey |
 | Infrastructure | Docker Compose, Caddy |
-| Public demo | HTML, CSS, JavaScript, Vercel |
+| Public demo | Next.js, React, TypeScript, Vercel |
 
 The storefront communicates with Django through the Next.js API proxy. The backend calculates prices, manages stock reservations and processes order state transitions.
 
@@ -31,13 +31,13 @@ The storefront communicates with Django through the Next.js API proxy. The backe
 | [main](../../tree/main) | Project overview |
 | [frontend](../../tree/frontend) | Full Next.js storefront source |
 | [backend](../../tree/backend) | Django backend, documentation, tests and infrastructure |
-| [frontend-deploy](../../tree/frontend-deploy) | Independent interactive demo ready for Vercel |
+| [frontend-deploy](../../tree/frontend-deploy) | Full storefront with populated sample data, ready for Vercel |
 
 ## Try the demo
 
-Open [frontend-deploy](../../tree/frontend-deploy). Select **zead** to try sample products, cart, delivery fees, order confirmation and inventory updates.
+Open [frontend-deploy](../../tree/frontend-deploy). Browse the original LUMA design, 18 product listings (9 jewelry designs and their gift editions), and sign into the populated demo account using **zead**. Try search, wishlists, cart, gift wrapping, shipping, checkout, order history and tracking.
 
-On Vercel choose the repository and production branch `frontend-deploy`, Root Directory `.`, framework **Other**, and Output Directory `public`. The included `vercel.json` specifies static hosting configuration. The demo uses fictional data and browser session storage.
+On Vercel choose the repository and production branch `frontend-deploy`, Root Directory `.`, and framework **Next.js**. Use the default install, build and output settings. The demo uses fictional data and browser session storage. No external backend or environment variables are required.
 
 ## Development
 
