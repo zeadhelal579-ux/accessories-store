@@ -31,13 +31,13 @@ The storefront communicates with Django through the Next.js API proxy. The backe
 | [main](../../tree/main) | Project overview |
 | [frontend](../../tree/frontend) | Full Next.js storefront source |
 | [backend](../../tree/backend) | Django backend, documentation, tests and infrastructure |
-| [frontend-demo](../../tree/frontend-demo) | Independent interactive demo ready for Vercel |
+| [frontend-deploy](../../tree/frontend-deploy) | Independent interactive demo ready for Vercel |
 
 ## Try the demo
 
-Open [frontend-demo](../../tree/frontend-demo). Select **zead** to try sample products, cart, delivery fees, order confirmation and inventory updates.
+Open [frontend-deploy](../../tree/frontend-deploy). Select **zead** to try sample products, cart, delivery fees, order confirmation and inventory updates.
 
-On Vercel choose the repository and production branch `frontend-demo`, Root Directory `.`, framework **Other**, and Output Directory `public`. The included `vercel.json` specifies static hosting configuration. The demo uses fictional data and browser session storage.
+On Vercel choose the repository and production branch `frontend-deploy`, Root Directory `.`, framework **Other**, and Output Directory `public`. The included `vercel.json` specifies static hosting configuration. The demo uses fictional data and browser session storage.
 
 ## Development
 
