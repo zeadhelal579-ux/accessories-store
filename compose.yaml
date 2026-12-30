@@ -1,0 +1,73 @@
+name: accessories
+x-django: &django
+  build: ./back-end
+  env_file: ${STORE_ENV_FILE:-.env}
+  environment: &django_env
+    STORE_ENV: production
+    PGHOST: db
+    PGUSER: store
+    PGDATABASE: store
+    PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    REDIS_URL: redis://redis:6379/0
+    ALLOWED_HOSTS: backend,${DOMAIN:?set DOMAIN}
+    SITE_URL: https://${DOMAIN}
+  volumes: [media:/app/media]
+  restart: unless-stopped
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: store
+      POSTGRES_USER: store
+    volumes: [database:/var/lib/postgresql]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U store]
+      interval: 4s
+      retries: 15
+  redis:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    volumes: [jobs:/data]
+  migrate:
+    <<: *django
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["sh","-ec","python manage.py migrate --noinput && python manage.py bootstrap"]
+  backend:
+    <<: *django
+    depends_on: &ready
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_started}
+    command: ["sh","-ec","python manage.py collectstatic --noinput && exec gunicorn config.wsgi --workers 3 --bind 0.0.0.0:8000 --timeout 40"]
+  worker:
+    <<: *django
+    depends_on: *ready
+    command: ["celery","-A","config.celery","worker","--concurrency=2"]
+  beat:
+    <<: *django
+    depends_on: *ready
+    command: ["celery","-A","config.celery","beat","-s","/tmp/beat"]
+  storefront:
+    build: ./front-end
+    depends_on: [backend]
+    restart: unless-stopped
+    environment:
+      API_ORIGIN: http://backend:8000
+      SITE_URL: https://${DOMAIN}
+      INTERNAL_SECRET: ${INTERNAL_SECRET:?set INTERNAL_SECRET}
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80","443:443"]
+    volumes: ["./ops/Caddyfile:/etc/caddy/Caddyfile:ro",certs:/data]
+    restart: unless-stopped
+    depends_on: [storefront]
+volumes:
+  database:
+  jobs:
+  media:
+  certs:

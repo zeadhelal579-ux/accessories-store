@@ -1,0 +1,10 @@
+{
+  "pages": 15,
+  "seo": 3,
+  "notFound": true,
+  "requests": 50,
+  "concurrency": 5,
+  "p50_ms": 61,
+  "p95_ms": 82,
+  "max_ms": 83
+}

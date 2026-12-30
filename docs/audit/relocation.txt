@@ -1,0 +1,8 @@
+Chromium 390x844 + 1440x900 (web)
+root
+PASS 390 http://127.0.0.1:3000/account/login
+PASS 1440 http://127.0.0.1:3000/account/login
+
+demo
+PASS http://127.0.0.1:9323
+PASS http://127.0.0.1:9323

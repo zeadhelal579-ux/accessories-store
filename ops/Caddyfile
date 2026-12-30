@@ -1,0 +1,25 @@
+{$DOMAIN} {
+ encode zstd gzip
+ request_body {
+  max_size 6MB
+ }
+ header {
+  Strict-Transport-Security max-age=31536000
+  X-Content-Type-Options nosniff
+  Referrer-Policy same-origin
+  -Server
+ }
+ @private path /api/v1/* /internal/* /media/proofs/*
+ respond @private 404
+ @django path /admin /admin/* /static/* /media/* /webhooks/* /health
+ handle @django {
+  reverse_proxy backend:8000 {
+   header_up X-Real-IP {remote_host}
+  }
+ }
+ handle {
+  reverse_proxy storefront:3000 {
+   header_up X-Real-IP {remote_host}
+  }
+ }
+}

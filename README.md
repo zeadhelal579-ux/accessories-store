@@ -1,48 +1,79 @@
-# LUMA | Accessories & Gifts Store
+# LUMA | متجر إكسسوارات وهدايا
 
-A bilingual e-commerce platform for Egyptian accessories and gift retailers, with an Arabic RTL and English storefront, inventory management, order tracking and staff administration.
+واجهة عربية RTL مع نسخة إنجليزية، وسلة للزائر، وحساب برقم الموبايل، ولوحة Django للإدارة. اسم LUMA والصور والأسعار والمناطق والسياسات بيانات عرض قابلة للتعديل. كل المبالغ في قاعدة البيانات بالقروش المصرية.
 
-## Features
+## تجربة محلية
 
-- Product catalog, variants, search, filters and wishlists.
-- Guest shopping cart, coupons, gift wrapping and personalized cards.
-- Checkout, shipping fees, order confirmation and tracking.
-- Mobile-number sign-in, customer addresses and order history.
-- Django administration for products, inventory, orders, staff and reports.
-- Optional Paymob, WhatsApp, Bosta, analytics and object storage integrations.
+المتطلبات Node.js 24 وnpm وuv وBash. شغّل الأمر من مجلد المشروع. بيجهز Python 3.13 واعتمادات الواجهة وقاعدة SQLite محلية ومحتوى تجريبي، ويعمل بناء للإنتاج للواجهة. لو فيه نسخة شغالة بالفعل افتح الرابط مباشرة.
 
-## Architecture
+```bash
+bash demo.sh
+```
 
-| Layer | Technologies |
-| --- | --- |
-| Storefront | Next.js, React, TypeScript, Tailwind CSS |
-| API and admin | Python, Django, Django REST Framework |
-| Database | PostgreSQL, SQLite (local demo) |
-| Jobs | Celery, Redis / Valkey |
-| Infrastructure | Docker Compose, Caddy |
-| Public demo | HTML, CSS, JavaScript, Vercel |
+- [المتجر](http://127.0.0.1:3000) و[الإدارة](http://127.0.0.1:8100/admin/) و[التقارير](http://127.0.0.1:8100/admin/reports/).
+- لإنشاء مدير محلي مستقل شغّل `bash demo.sh admin`. مفيش كلمة مرور افتراضية. احتفظ ببيانات الوصول خارج ملفات المشروع.
+- استخدم بيانات وهمية فقط. رمز دخول العميل بيظهر على الشاشة في وضع التطوير المحلي عند غياب واتساب. وضع الإنتاج ما بيرجّعش الرمز. كود LUMA10 بيخصم 10%. الدفع الافتراضي عند الاستلام.
+- جرّب سلسلة شمس بـ690 جنيه مع الكود وعلبة ساتان وكارت سادة وشحن القاهرة. الإجمالي 736 جنيه. احتفظ برقم الطلب للتتبع بنفس الموبايل. من حساب العميل راجع الطلبات والعناوين والمفضلة.
+- من لوحة الطلبات اختار الطلب، ثم إجراء التأكيد فالتجهيز فالشحن فالتسليم. اختبر حالة واحدة في كل مرة. الطلب المدفوع الملغي محتاج تسوية مالية يدوية. الحجز بيخصم من المتاح فورًا ويرجعه مرة واحدة عند الإلغاء أو تسجيل رجوع القطعة للمخزون. راجع حالة القطعة قبل تنفيذ إجراء الرجوع.
+- لطلب InstaPay أضف عنوان تحويل تجريبي في Store settings، ثم سجّل المرجع أو ارفع صورة. راجع التحويل يدويًا قبل التأكيد. المرجع وحده ما بيسددش الطلب.
+- تشغيل SQLite مناسب للعرض فقط. المهام المجدولة تستلزم Celery وRedis أو Valkey. شغّل `python manage.py shell -c 'from store.tasks import maintain; maintain()'` من back-end داخل البيئة الافتراضية لتجربة دورة واحدة محليًا بدون مزوّدين.
 
-The storefront communicates with Django through the Next.js API proxy. The backend calculates prices, manages stock reservations and processes order state transitions.
+## الملفات والتخصيص
 
-## Repository branches
+| المسار | الاستخدام |
+|---|---|
+| docs/reference | مستندات التخطيط الأصلية كما وصلت |
+| back-end/store/models.py | الكتالوج والمخزون والعملاء والطلبات والهدايا وسجل الأحداث |
+| back-end/store/services.py | التسعير وحجز المخزون ومعاملات الطلب وتغيير الحالات |
+| back-end/store/api.py | واجهة DRF وعزل حسابات العملاء ورفع الصور |
+| back-end/store/providers.py وtasks.py | ربط المزودين وإشعاراتهم ومهام التشغيل |
+| back-end/store/admin.py | إجراءات الموظفين وإدارة الطلبات والتقارير |
+| front-end/app | صفحات Next.js، واجهة الوساطة، الأنماط وترجمة الواجهة |
+| ops/clients/demo/store.json | إعدادات علامة تجريبية قابلة للنسخ |
+| [front-deploy](front-deploy/README.md) | عرض مستقل ببيانات تجريبية بدون تشغيل الخادم |
+| ops | إعدادات Caddy والنسخ الاحتياطي |
+| docs/audit | نتائج الاختبار وصور العرض والقيود |
+| tests | تجارب المتصفحات والوصول والحمل |
 
-| Branch | Contents |
-| --- | --- |
-| [main](../../tree/main) | Project overview |
-| [frontend](../../tree/frontend) | Full Next.js storefront source |
-| [backend](../../tree/backend) | Django backend, documentation, tests and infrastructure |
-| [frontend-demo](../../tree/frontend-demo) | Independent interactive demo ready for Vercel |
+انسخ ملف العلامة باسم عميل جديد، واستخدم من داخل back-end الأمر التالي لتطبيقه بعد الترحيل. عدّل صورة البداية من Store settings. أعلام الخصائص بتتحكم في الوحدات الاختيارية. ضع روابط HTTPS لصور إضافية كقائمة JSON في gallery، واربط القطع المجمعة بالمتغيرات في components. حدد starts وends لمواعيد التشكيلات. أدخل رسوم الشحن والمدة والمناطق وربطها بمزود الشحن لكل عميل.
 
-## Try the demo
+```bash
+python manage.py configure_store ../ops/clients/demo/store.json
+```
 
-Open [frontend-demo](../../tree/frontend-demo). Select **zead** to try sample products, cart, delivery fees, order confirmation and inventory updates.
+## التطوير والاختبارات
 
-On Vercel choose the repository and production branch `frontend-demo`, Root Directory `.`, framework **Other**, and Output Directory `public`. The included `vercel.json` specifies static hosting configuration. The demo uses fictional data and browser session storage.
+للتطوير بعد تجهيز البيئة، شغّل Django على 8100 و`npm run dev` من front-end في نافذة تانية. للاختبارات الكاملة استخدم قاعدة PostgreSQL 18 معزولة. عرّف PGHOST وPGPORT وPGUSER وPGDATABASE وPGPASSWORD وREDIS_URL في بيئة الخادم. مستخدم الاختبار يحتاج إنشاء قاعدة اختبار. ما تستخدمش أي حسابات مزودين أو بيانات حقيقية في الاختبارات. الاختبارات بتغيّر مخزون وطلبات النسخة التجريبية. تعليمات التشغيل والنتائج في [التقرير](docs/audit/REPORT.md).
 
-## Development
+## تشغيل بيئة الإنتاج
 
-For full local development, combine the storefront from the frontend branch inside `front-end/` with the backend branch's original project layout. See the backend branch README for setup, integration and production deployment instructions.
+1. جهز ملف .env محمي من .env.example. استخدم دومين مخصص لكل متجر، وقيم مختلفة وعشوائية لـ SECRET_KEY وINTERNAL_SECRET وPOSTGRES_PASSWORD. استخدم 64 حرفًا عشوائيًا أو أكثر لكل سر. لا ترفع الملف للمستودع. راجع النسخ الاحتياطي وصلاحيات قاعدة البيانات وقيود الشبكة.
+2. اضبط DNS وHTTPS. افتح 80 و443 لـ Caddy فقط. التطبيق يثق برؤوس الوكيل الداخلي، فممنوع كشف Django أو Next أو Valkey مباشرة. راجع ضبط عنوان العميل خلف Cloudflare قبل تفعيله.
+3. نفذ أوامر التشغيل التالية. migrate ينشئ إعدادات فارغة والدفع الكاش مقفول. لا تستورد seed في متجر حقيقي. سجل مفتاح TOTP في تطبيق المصادقة في جلسة خاصة. جهّز وسيلة استعادة للمالك.
 
-## العربية
+```bash
+docker compose config --quiet
+docker compose up --build -d
+docker compose exec backend python manage.py createsuperuser
+docker compose exec backend python manage.py enroll_staff USERNAME
+docker compose exec backend python manage.py check --deploy
+docker compose ps
+```
 
-لوما متجر إلكتروني للإكسسوارات والهدايا يدعم العربية والإنجليزية، ويضم كتالوج المنتجات والسلة وتخصيص الهدايا وحساب الشحن وتتبع الطلبات، بالإضافة إلى لوحة إدارة للمخزون والعملاء والتقارير. نسخة العرض تعمل مباشرة على المتصفح ببيانات افتراضية.
+4. أدخل الكتالوج والسياسات والأسعار والعناوين واتفاقيات الشحن. مجموعة Operator للتشغيل وContent للمحتوى. التقارير للمالك. فعّل الخدمات بعد اختبار كل مزوّد على حساب تجريبي. لا تفعّل استقبال طلبات قبل مراجعة [قيود الإطلاق](docs/audit/REPORT.md).
+5. لتغيير إعدادات العميل داخل الحاوية استخدم `docker compose cp ops/clients/demo/store.json backend:/tmp/store.json` ثم `docker compose exec backend python manage.py configure_store /tmp/store.json` مع مسار العميل المناسب.
+
+### التكاملات
+
+- Paymob يحتاج مفاتيح PAYMOB_PUBLIC وPAYMOB_SECRET وPAYMOB_HMAC ورقم integration لكل وسيلة وحساب تاجر مناسب. الطلبات بالجنيه. راجع billing email مع المزود. مسار التأكيد /webhooks/paymob. الرجوع للمتجر وحده ما بيأكدش الدفع.
+- واتساب يحتاج WHATSAPP_TOKEN وWHATSAPP_SENDER وWA_VERIFY وWA_SECRET وGRAPH_VERSION. اربط /webhooks/whatsapp واعتمد قوالب otp وconfirm وstatus وstock وrecovery أو غيّر أسماءها بمتغيرات WA_ المقابلة بحروف كبيرة. اختبر الربط وأزرار الرد قبل التشغيل.
+- Bosta يحتاج عنوان API الأساسي وBOSTA_KEY وسر Authorization للـ webhook وربط المناطق. BOSTA_STATES خريطة JSON من حالات الحساب إلى shipped أو delivered أو returned. عنوان BOSTA_AWB_URL يحتوي على {tracking} لجلب PDF. راجع شكل الرد ورموز الحالات وتنسيق المفتاح مع حسابك. مسار الاستقبال /webhooks/bosta.
+- التخزين المحلي يستخدم volume. لـR2 استخدم bucket خاص ومتغيرات R2 وAWS. احتفظ بنسخة مستقلة من الكائنات عند تفعيل التخزين الخارجي. ملفات إثبات الدفع وAWB لا تُعرض بمسار media العام.
+- معرفات GA4 وMeta وTikTok وClarity اختيارية. خزن مفاتيح إرسال التحويلات في الخادم فقط. راجع الخصوصية والموافقة والقوالب قبل تفعيلها.
+- افحص Events بحالة review أو sending المتأخرة وتأكد من نتيجة المزود قبل إعادة الحالة إلى pending لمنع تكرار الشحن والرسائل. راجع attention يوميًا. الطلبات المعلقة على الدفع بدون إثبات تُلغى بعد ساعة عند تشغيل beat والـworker.
+- شغّل `BACKUP_DIR=/secure/location bash 'ops/backup.sh'` دوريًا. انقل النتائج المشفرة لمكان منفصل. اختبر الاسترجاع عبر pg_restore إلى قاعدة جديدة فارغة ثم استعد مجلد media في volume منفصل وتحقق من الطلبات والصور. قبل الترقية احتفظ بنسخة كاملة وصور Docker السابقة، واختبر الترحيل في نسخة معزولة.
+
+
+## دليل التسليم المحلي
+
+[التشغيل وتجربة zead](main.md) · [الدليل المصوّر](docs/Project-Overview.pdf) · [نتائج التحقق](CHECK-REPORT.md)

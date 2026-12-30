@@ -1,0 +1,11 @@
+{
+  "name": "LUMA",
+  "accent": "#512f25",
+  "headline": "لمسة تشبهك",
+  "headline_en": "A touch of you",
+  "subtitle": "قطع ناعمة بتفاصيل ذهبية، لكل يوم ولكل مناسبة.",
+  "subtitle_en": "Golden details for everyday moments and special occasions.",
+  "free_shipping": 120000,
+  "cod_limit": 1000000,
+  "modules": {"english":true,"gifts":true,"finder":true,"reviews":true,"wishlist":true,"alerts":true,"rewards":true,"collections":true,"bundles":true}
+}
