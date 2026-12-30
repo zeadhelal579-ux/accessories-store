@@ -1,112 +1,37 @@
-// Run against a disposable loopback preview only. Install Playwright outside the app.
+// Browser regression checks for the full standalone LUMA deployment.
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
-const base = "http://127.0.0.1:9323";
-const login = base + "/";
-const dest = /#home/;
+const base = process.env.PREVIEW_URL || "http://127.0.0.1:9323";
 async function check(width) {
-  const browser = await chromium.launch({
-    executablePath: process.env.PREVIEW_CHROME,
-  });
+  const browser = await chromium.launch({ executablePath: process.env.PREVIEW_CHROME });
   try {
-    if (process.env.CHECK_LOCAL === '1') {
-      const port = Number(process.env.LOCAL_PORT || 3000);
-      const origin = 'http://127.0.0.1:' + port;
-      for (const width of [390, 970]) {
-        const page = await browser.newPage({ viewport: { width, height: 844 } });
-        page.setDefaultTimeout(10000);
-        const errors = [];
-        page.on('pageerror', err => errors.push(err.message));
-        await page.route('**/*', route => new URL(route.request().url()).origin === origin
-          ? route.continue() : route.abort());
-        await page.goto(origin + '/account/login');
-        const quick = page.getByRole('button', { name: 'zead', exact: true });
-        await quick.waitFor();
-        await quick.click();
-        await page.waitForURL(dest);
-        await page.locator('#desk').waitFor();
-        await page.getByText('خروج', { exact: true }).click();
-        await page.locator('#quick').waitFor();
-        assert.deepEqual(errors, []);
-        console.log('PASS local zead', origin, width);
-        await page.close();
-      }
-      return;
-    }
-    const page = await browser.newPage({
-      viewport: { width, height: 844 },
-    });
-    page.setDefaultTimeout(8000);
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
     const errors = [];
-    page.on("pageerror", (err) => errors.push(err.message));
-    await page.route("**/*", (route) =>
-      new URL(route.request().url()).origin === base
-        ? route.continue()
-        : route.abort(),
-    );
-    const click = (sel) => page.locator(sel).first().click();
-    const button = (name) =>
-      page.getByRole("button", { name, exact: true }).first().click();
-    const verify = (text) =>
-      page.getByText(text, { exact: false }).first().waitFor();
-    const fill = async (password) => {
-      await page.locator("[name=email]").first().fill("zeadtest@gmail.com");
-      await page.locator("[name=password]").first().fill(password);
-      await button("دخول");
-    };
-    await page.goto(login);
-    await page.waitForLoadState("networkidle");
-    await fill("bad12345");
-    await verify("بيانات التجربة غير صحيحة");
-    await page.evaluate(() =>
-      document.addEventListener(
-        "submit",
-        (event) => {
-          const form = event.target.elements;
-          if (
-            form.email.value === "zeadtest@gmail.com" &&
-            form.password.value === "12345"
-          )
-            sessionStorage.setItem("filled", (sessionStorage.getItem("filled") || "") + "ok");
-        },
-        true,
-      ),
-    );
-    await button("zead");
-    await page.waitForURL(dest);
-    assert.equal(
-      await page.evaluate(() => sessionStorage.getItem("filled")),
-      "ok",
-    );
-    await page.reload();
-    await page.waitForURL(dest);
-    await click("#apply");
-    await click("#buy");
-    await verify("215 جنيه");
-    await click("#reset");
-    await verify("تمت إعادة الضبط");
-    await click("#desk a");
-    await page.waitForLoadState("networkidle");
-    await fill("12345");
-    await page.waitForURL(dest);
-    await page.reload();
-    await page.waitForURL(dest);
-    assert.ok(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth + 1,
-      ),
-    );
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(base);
+    await page.getByRole("heading", { name: "لمسة تشبهك" }).waitFor();
+    assert.equal(await page.locator(".hero").count(), 1);
+    await page.getByRole("button", { name: "إضافة أقراط هالة", exact: true }).click();
+    await page.getByRole("link", { name: "السلة 1", exact: true }).click();
+    await page.getByRole("textbox", { name: "كود خصم" }).fill("LUMA10");
+    await page.getByRole("button", { name: "تطبيق", exact: true }).click();
+    await page.getByText("441 ج.م", { exact: true }).waitFor();
+    await page.getByRole("link", { name: "حسابي", exact: true }).click();
+    await page.getByRole("button", { name: "دخول حساب العرض · zead" }).click();
+    await page.getByText("LUMADEMO1012").waitFor();
+    await page.getByRole("link", { name: "السلة 1", exact: true }).click();
+    await page.getByRole("button", { name: "إتمام الطلب", exact: true }).click();
+    await page.getByLabel("العناوين المحفوظة").selectOption({ label: "١٢ شارع العرض — عنوان تجريبي" });
+    await page.getByRole("button", { name: "تأكيد الطلب", exact: true }).click();
+    await page.getByRole("heading", { name: "استلمنا طلبك" }).waitFor();
+    await page.getByText("491 ج.م", { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
     assert.deepEqual(errors, []);
-    console.log("PASS", base, width);
+    console.log("PASS full storefront", width);
   } finally {
     await browser.close();
   }
 }
 (async () => {
-  for (const width of process.env.CHECK_LOCAL === "1" ? [390] : [390, 1366]) {
-    await check(width);
-  }
-})().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+  for (const width of [390, 1366]) await check(width);
+})().catch(error => { console.error(error); process.exitCode = 1; });
