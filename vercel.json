@@ -1,15 +1,3 @@
 {
-  "framework": null,
-  "outputDirectory": "public",
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; form-action 'none'"
-        }
-      ]
-    }
-  ]
+  "framework": "nextjs"
 }

@@ -1,0 +1,1127 @@
+{
+  "config": {
+    "analytics": {},
+    "hero": "/hero.webp",
+    "headline": "لمسة تشبهك",
+    "headline_en": "A touch of you",
+    "subtitle": "قطع ناعمة بتفاصيل ذهبية، لكل يوم ولكل مناسبة.",
+    "subtitle_en": "Golden details for everyday moments and special occasions.",
+    "name": "LUMA",
+    "accent": "#512f25",
+    "modules": {
+      "english": true,
+      "gifts": true,
+      "finder": true,
+      "wishlist": true,
+      "reviews": true,
+      "rewards": true,
+      "alerts": true,
+      "collections": true,
+      "bundles": true
+    },
+    "payment_methods": [
+      "cod"
+    ],
+    "free_shipping": 120000,
+    "instapay_handle": "",
+    "whatsapp": "",
+    "pages": [
+      {
+        "name": "الشحن والتوصيل",
+        "en": "Shipping",
+        "slug": "shipping",
+        "id": 1
+      },
+      {
+        "name": "الاستبدال والاسترجاع",
+        "en": "Returns",
+        "slug": "returns",
+        "id": 2
+      },
+      {
+        "name": "الخصوصية",
+        "en": "Privacy",
+        "slug": "privacy",
+        "id": 3
+      },
+      {
+        "name": "دليل المقاسات",
+        "en": "Size guide",
+        "slug": "size",
+        "id": 4
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "سلسلة شمس",
+      "en": "Sun Pendant",
+      "slug": "sun-pendant",
+      "category": "necklaces",
+      "collection": "gold",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/0.webp",
+      "featured": true,
+      "variants": [
+        {
+          "id": 1,
+          "size": "40 cm",
+          "color": "Gold",
+          "price": 69000,
+          "max_quantity": 15
+        },
+        {
+          "id": 2,
+          "size": "45 cm",
+          "color": "Gold",
+          "price": 69000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "أقراط هالة",
+      "en": "Halo Hoops",
+      "slug": "halo-hoops",
+      "category": "earrings",
+      "collection": "gold",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/1.webp",
+      "featured": true,
+      "variants": [
+        {
+          "id": 3,
+          "size": "2 cm",
+          "color": "Gold",
+          "price": 49000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "خاتم موج",
+      "en": "Wave Ring",
+      "slug": "wave-ring",
+      "category": "rings",
+      "collection": "gold",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/2.webp",
+      "featured": true,
+      "variants": [
+        {
+          "id": 4,
+          "size": "6",
+          "color": "Gold",
+          "price": 39000,
+          "max_quantity": 15
+        },
+        {
+          "id": 5,
+          "size": "7",
+          "color": "Gold",
+          "price": 39000,
+          "max_quantity": 15
+        },
+        {
+          "id": 6,
+          "size": "8",
+          "color": "Gold",
+          "price": 39000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "إسورة لؤلؤة",
+      "en": "Pearl Chain",
+      "slug": "pearl-chain",
+      "category": "bracelets",
+      "collection": "pearl",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/3.webp",
+      "featured": true,
+      "variants": [
+        {
+          "id": 7,
+          "size": "17 cm",
+          "color": "Gold",
+          "price": 56000,
+          "max_quantity": 15
+        },
+        {
+          "id": 8,
+          "size": "19 cm",
+          "color": "Gold",
+          "price": 56000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "عقد لُجين",
+      "en": "Lujain Pearls",
+      "slug": "lujain-pearls",
+      "category": "necklaces",
+      "collection": "pearl",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/4.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 9,
+          "size": "40 cm",
+          "color": "Gold",
+          "price": 85000,
+          "max_quantity": 15
+        },
+        {
+          "id": 10,
+          "size": "45 cm",
+          "color": "Gold",
+          "price": 85000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "أقراط ندى",
+      "en": "Dew Drops",
+      "slug": "dew-drops",
+      "category": "earrings",
+      "collection": "pearl",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/5.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 11,
+          "size": "2 cm",
+          "color": "Gold",
+          "price": 45000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "خاتم زمرد",
+      "en": "Emerald Ring",
+      "slug": "emerald-ring",
+      "category": "rings",
+      "collection": "gold",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/6.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 12,
+          "size": "6",
+          "color": "Gold",
+          "price": 59000,
+          "max_quantity": 15
+        },
+        {
+          "id": 13,
+          "size": "7",
+          "color": "Gold",
+          "price": 59000,
+          "max_quantity": 15
+        },
+        {
+          "id": 14,
+          "size": "8",
+          "color": "Gold",
+          "price": 59000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "إسورة نور",
+      "en": "Noor Cuff",
+      "slug": "noor-cuff",
+      "category": "bracelets",
+      "collection": "gold",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/7.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 15,
+          "size": "17 cm",
+          "color": "Gold",
+          "price": 62000,
+          "max_quantity": 15
+        },
+        {
+          "id": 16,
+          "size": "19 cm",
+          "color": "Gold",
+          "price": 62000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "سلسلة هلال",
+      "en": "Crescent Pendant",
+      "slug": "crescent-pendant",
+      "category": "necklaces",
+      "collection": "gold",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/8.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 17,
+          "size": "40 cm",
+          "color": "Gold",
+          "price": 54000,
+          "max_quantity": 15
+        },
+        {
+          "id": 18,
+          "size": "45 cm",
+          "color": "Gold",
+          "price": 54000,
+          "max_quantity": 15
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "name": "هدية سلسلة شمس",
+      "en": "Sun Pendant Gift Edition",
+      "slug": "sun-pendant-gift",
+      "category": "necklaces",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/0.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1001,
+          "size": "40 cm",
+          "color": "Gold",
+          "price": 75500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1002,
+          "size": "45 cm",
+          "color": "Gold",
+          "price": 75500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "هدية أقراط هالة",
+      "en": "Halo Hoops Gift Edition",
+      "slug": "halo-hoops-gift",
+      "category": "earrings",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/1.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1003,
+          "size": "2 cm",
+          "color": "Gold",
+          "price": 55500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "هدية خاتم موج",
+      "en": "Wave Ring Gift Edition",
+      "slug": "wave-ring-gift",
+      "category": "rings",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/2.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1004,
+          "size": "6",
+          "color": "Gold",
+          "price": 45500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1005,
+          "size": "7",
+          "color": "Gold",
+          "price": 45500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1006,
+          "size": "8",
+          "color": "Gold",
+          "price": 45500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "هدية إسورة لؤلؤة",
+      "en": "Pearl Chain Gift Edition",
+      "slug": "pearl-chain-gift",
+      "category": "bracelets",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/3.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1007,
+          "size": "17 cm",
+          "color": "Gold",
+          "price": 62500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1008,
+          "size": "19 cm",
+          "color": "Gold",
+          "price": 62500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "هدية عقد لُجين",
+      "en": "Lujain Pearls Gift Edition",
+      "slug": "lujain-pearls-gift",
+      "category": "necklaces",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/4.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1009,
+          "size": "40 cm",
+          "color": "Gold",
+          "price": 91500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1010,
+          "size": "45 cm",
+          "color": "Gold",
+          "price": 91500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "هدية أقراط ندى",
+      "en": "Dew Drops Gift Edition",
+      "slug": "dew-drops-gift",
+      "category": "earrings",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/5.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1011,
+          "size": "2 cm",
+          "color": "Gold",
+          "price": 51500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "هدية خاتم زمرد",
+      "en": "Emerald Ring Gift Edition",
+      "slug": "emerald-ring-gift",
+      "category": "rings",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/6.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1012,
+          "size": "6",
+          "color": "Gold",
+          "price": 65500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1013,
+          "size": "7",
+          "color": "Gold",
+          "price": 65500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1014,
+          "size": "8",
+          "color": "Gold",
+          "price": 65500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": "هدية إسورة نور",
+      "en": "Noor Cuff Gift Edition",
+      "slug": "noor-cuff-gift",
+      "category": "bracelets",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/7.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1015,
+          "size": "17 cm",
+          "color": "Gold",
+          "price": 68500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1016,
+          "size": "19 cm",
+          "color": "Gold",
+          "price": 68500,
+          "max_quantity": 12
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": "هدية سلسلة هلال",
+      "en": "Crescent Pendant Gift Edition",
+      "slug": "crescent-pendant-gift",
+      "category": "necklaces",
+      "collection": "gift-editions",
+      "description": "ستانلس ستيل مطلي بالذهب، بتشطيب لامع. احفظي القطعة في علبتها بعيدًا عن العطور والرطوبة. إصدار الهدية مع تغليف أنيق.",
+      "description_en": "Gold-plated stainless steel with a polished finish. Store in its box away from perfume and moisture. Gift edition with elegant presentation.",
+      "material": "316L",
+      "gallery": [],
+      "image": "/8.webp",
+      "featured": false,
+      "variants": [
+        {
+          "id": 1017,
+          "size": "40 cm",
+          "color": "Gold",
+          "price": 60500,
+          "max_quantity": 12
+        },
+        {
+          "id": 1018,
+          "size": "45 cm",
+          "color": "Gold",
+          "price": 60500,
+          "max_quantity": 12
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "سلاسل",
+      "en": "Necklaces",
+      "slug": "necklaces"
+    },
+    {
+      "id": 2,
+      "name": "أقراط",
+      "en": "Earrings",
+      "slug": "earrings"
+    },
+    {
+      "id": 3,
+      "name": "خواتم",
+      "en": "Rings",
+      "slug": "rings"
+    },
+    {
+      "id": 4,
+      "name": "أساور",
+      "en": "Bracelets",
+      "slug": "bracelets"
+    }
+  ],
+  "collections": [
+    {
+      "id": 1,
+      "name": "ذهبي",
+      "en": "Golden",
+      "slug": "gold",
+      "starts": "2026-12-28T20:03:29.529682Z"
+    },
+    {
+      "id": 2,
+      "name": "لؤلؤ",
+      "en": "Pearl",
+      "slug": "pearl",
+      "starts": "2026-12-28T20:03:29.537098Z"
+    },
+    {
+      "id": 100,
+      "name": "هدايا لوما",
+      "en": "LUMA Gift Editions",
+      "slug": "gift-editions"
+    }
+  ],
+  "gifts": {
+    "boxes": [
+      {
+        "id": 1,
+        "name": "علبة ساتان",
+        "en": "Satin box",
+        "stock": null,
+        "price": 6500,
+        "capacity": 3
+      },
+      {
+        "id": 2,
+        "name": "صندوق مخملي",
+        "en": "Velvet box",
+        "stock": null,
+        "price": 9500,
+        "capacity": 8
+      }
+    ],
+    "cards": [
+      {
+        "id": 1,
+        "name": "كل سنة وإنتِ طيبة",
+        "en": "Happy birthday",
+        "price": 1500,
+        "stock": null,
+        "capacity": 1
+      },
+      {
+        "id": 2,
+        "name": "بكل حب",
+        "en": "With love",
+        "price": 1000,
+        "stock": null,
+        "capacity": 1
+      }
+    ]
+  },
+  "govs": [
+    {
+      "id": 1,
+      "name": "القاهرة",
+      "en": "Cairo",
+      "fee": 5000,
+      "days": 2,
+      "areas": [
+        {
+          "id": 1,
+          "name": "مدينة نصر",
+          "en": "Nasr City"
+        },
+        {
+          "id": 2,
+          "name": "المعادي",
+          "en": "Maadi"
+        },
+        {
+          "id": 3,
+          "name": "التجمع الخامس",
+          "en": "New Cairo"
+        },
+        {
+          "id": 4,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "الجيزة",
+      "en": "Giza",
+      "fee": 5000,
+      "days": 2,
+      "areas": [
+        {
+          "id": 5,
+          "name": "الدقي",
+          "en": "Dokki"
+        },
+        {
+          "id": 6,
+          "name": "الشيخ زايد",
+          "en": "Sheikh Zayed"
+        },
+        {
+          "id": 7,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "الإسكندرية",
+      "en": "Alexandria",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 8,
+          "name": "سموحة",
+          "en": "Smouha"
+        },
+        {
+          "id": 9,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "القليوبية",
+      "en": "Qalyubia",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 10,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "الشرقية",
+      "en": "Sharqia",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 11,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "الدقهلية",
+      "en": "Dakahlia",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 12,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "البحيرة",
+      "en": "Beheira",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 13,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "الغربية",
+      "en": "Gharbia",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 14,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "المنوفية",
+      "en": "Monufia",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 15,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "كفر الشيخ",
+      "en": "Kafr El Sheikh",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 16,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "دمياط",
+      "en": "Damietta",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 17,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "بورسعيد",
+      "en": "Port Said",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 18,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "الإسماعيلية",
+      "en": "Ismailia",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 19,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "السويس",
+      "en": "Suez",
+      "fee": 7000,
+      "days": 4,
+      "areas": [
+        {
+          "id": 20,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "الفيوم",
+      "en": "Fayoum",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 21,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "بني سويف",
+      "en": "Beni Suef",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 22,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "المنيا",
+      "en": "Minya",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 23,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "أسيوط",
+      "en": "Asyut",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 24,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "سوهاج",
+      "en": "Sohag",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 25,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "قنا",
+      "en": "Qena",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 26,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "الأقصر",
+      "en": "Luxor",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 27,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "أسوان",
+      "en": "Aswan",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 28,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "البحر الأحمر",
+      "en": "Red Sea",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 29,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "مطروح",
+      "en": "Matrouh",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 30,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "الوادي الجديد",
+      "en": "New Valley",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 31,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "شمال سيناء",
+      "en": "North Sinai",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 32,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "جنوب سيناء",
+      "en": "South Sinai",
+      "fee": 9500,
+      "days": 4,
+      "areas": [
+        {
+          "id": 33,
+          "name": "أخرى — اكتبي المنطقة في العنوان",
+          "en": "Other — include district in address"
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "shipping": {
+      "id": 1,
+      "name": "الشحن والتوصيل",
+      "en": "Shipping",
+      "slug": "shipping",
+      "body": "بنوصّل لكل محافظات مصر خلال يومين إلى أربعة أيام عمل من تأكيد الطلب. تكلفة الشحن بتظهر قبل تأكيد الطلب.",
+      "body_en": "Delivery across Egypt takes 2–4 business days after confirmation. Shipping is shown before checkout."
+    },
+    "returns": {
+      "id": 2,
+      "name": "الاستبدال والاسترجاع",
+      "en": "Returns",
+      "slug": "returns",
+      "body": "من حسابك، اختاري الطلب خلال ١٤ يوم من الاستلام وسجّلي سبب الاسترجاع أو الاستبدال. احتفظي بالقطعة والتغليف الأصلي.",
+      "body_en": "Open your order within 14 days of delivery to request a return or exchange. Keep the original packaging."
+    },
+    "privacy": {
+      "id": 3,
+      "name": "الخصوصية",
+      "en": "Privacy",
+      "slug": "privacy",
+      "body": "بنستخدم بياناتك لتجهيز الطلب وتوصيله. رسائل العروض اختيارية وتقدري تلغيها من حسابك.",
+      "body_en": "We use your details to fulfill orders. You can opt out of offers from your profile."
+    },
+    "size": {
+      "id": 4,
+      "name": "دليل المقاسات",
+      "en": "Size guide",
+      "slug": "size",
+      "body": "قيسي القطر الداخلي لخاتم مناسب. مقاس 6 يساوي 16.5 مم، و7 يساوي 17.3 مم، و8 يساوي 18.1 مم. أطوال السلاسل والأساور بالسنتيمتر.",
+      "body_en": "Measure the inside diameter of a ring. Size 6 is 16.5 mm, 7 is 17.3 mm and 8 is 18.1 mm. Chain lengths are in cm."
+    }
+  }
+}
