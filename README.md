@@ -16,4 +16,4 @@ npm run check
 npm run build
 ```
 
-[Project overview](../../tree/main) · [Standalone demo](../../tree/frontend-demo)
+[Project overview](../../tree/main) · [Standalone demo](../../tree/frontend-deploy)
